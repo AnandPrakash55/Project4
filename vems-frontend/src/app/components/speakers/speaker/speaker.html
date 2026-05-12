@@ -1,0 +1,50 @@
+<h3 class="mb-3">Speakers</h3>
+@if (message) {
+  <div class="alert alert-success">{{ message }}</div>
+}
+@if (errorMessage) {
+  <div class="alert alert-danger">{{ errorMessage }}</div>
+}
+
+<div class="card mb-4 shadow-sm">
+  <div class="card-body">
+    <form [formGroup]="speakerForm" (ngSubmit)="addSpeaker()" class="row g-3">
+      <div class="col-md-5">
+        <input class="form-control" placeholder="Speaker name" formControlName="name" />
+      </div>
+      <div class="col-md-5">
+        <input class="form-control" placeholder="Expertise" formControlName="expertise" />
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-primary w-100" type="submit">Add</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Expertise</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (speaker of speakers; track speaker.id) {
+        <tr>
+          <td>{{ speaker.id }}</td>
+          <td>{{ speaker.name }}</td>
+          <td>{{ speaker.expertise }}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-danger" (click)="deleteSpeaker(speaker.id)">
+              Delete
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

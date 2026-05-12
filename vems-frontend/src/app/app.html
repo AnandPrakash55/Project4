@@ -1,0 +1,47 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/home">{{ title }}</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" routerLink="/home">Home</a></li>
+        @if (isLoggedIn && role === 'admin') {
+          <li class="nav-item"><a class="nav-link" routerLink="/admin/dashboard">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/admin/events">Events</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/admin/sessions">Sessions</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/admin/speakers">Speakers</a></li>
+        }
+        @if (isLoggedIn && role !== 'admin') {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/participant/events">My Events</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/participant/sessions">My Sessions</a>
+          </li>
+        }
+      </ul>
+      <div class="d-flex gap-2">
+        @if (!isLoggedIn) {
+          <a class="btn btn-outline-light btn-sm" routerLink="/login">Login</a>
+          <a class="btn btn-warning btn-sm" routerLink="/register">Register</a>
+        } @else {
+          <button class="btn btn-danger btn-sm" (click)="logout()">Logout</button>
+        }
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+  <router-outlet></router-outlet>
+</main>

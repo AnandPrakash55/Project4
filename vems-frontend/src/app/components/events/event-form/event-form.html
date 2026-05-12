@@ -1,0 +1,40 @@
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4 class="mb-3">{{ isEditMode ? 'Edit Event' : 'Add Event' }}</h4>
+        @if (message) {
+          <div class="alert alert-success">{{ message }}</div>
+        }
+        @if (errorMessage) {
+          <div class="alert alert-danger">{{ errorMessage }}</div>
+        }
+        <form [formGroup]="eventForm" (ngSubmit)="submit()">
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input class="form-control" formControlName="title" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" rows="3" formControlName="description"></textarea>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Location</label>
+              <input class="form-control" formControlName="location" />
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Event Date</label>
+              <input type="date" class="form-control" formControlName="eventDate" />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Total Seats</label>
+            <input type="number" class="form-control" formControlName="totalSeats" />
+          </div>
+          <button class="btn btn-primary" type="submit">Save</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
